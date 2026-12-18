@@ -22,6 +22,7 @@ release, and the next run documents it. The refresh adds each version it documen
 **Never remove one**: the run would document that release again.
 
 <!-- release-ledger:start -->
+26.0.1
 <!-- release-ledger:end -->
 
 ## Baseline (2026-12-18)
@@ -31,7 +32,7 @@ The automation was installed on 2026-12-18. The newest release in the release no
 **Released but not yet in the release notes.** These are left out of the ledger, so the first run
 documents them, oldest first. The refresh removes each line once it is documented.
 
-- `26.0.1` (26.0.1, 2026-11-02)
+*None. 26.0.1 was documented on 2026-12-18.*
 
 The pages were **not** re-verified against the latest release at install. A full check does
 that, and runs only when someone asks for it (`run-refresh.sh --repo <name> --full`).
@@ -43,14 +44,26 @@ that, and runs only when someone asks for it (`run-refresh.sh --repo <name> --fu
 Rewritten by each weekly full check: doc-impacting changes on `develop` that no release
 contains yet. Early warning for writers, not documentation.
 
-*None recorded yet.*
+Checked 2026-12-18 (`26.0.1..origin/develop`): no doc-impacting changes.
+
+- CON-3113: adds a vulnerability check to the build pipeline. No doc impact.
 
 ## Delta history
 
 Newest first. One entry per release documented: the release, its previous release, the pages
 changed and the tickets behind them, and the tickets judged to have no doc impact.
 
-*None yet.*
+- 2026-12-18: **26.0.1**, previous release: none in the source (26.0.1 is the first tag; the
+  repository was imported in "Initial data structure", so the whole product was read at 26.0.1).
+  The docs' previous release, 2.0.1, has no tag in this source.
+  - `docs/release-notes.md`: added the 26.0.1 section (version numbering, package name).
+  - `docs/installation.md`: package name `CommVaultConnector-win.zip` starting with 26.0.1;
+    `DEBUG` and `USE_TLS` corrected from required to optional with their defaults (the code reads
+    both only when present).
+  - `docs/operation.md`: removed completion code 99 (no path in the code produces it); a missing
+    `USER_PASSWORD` ends with code 3; log example version updated to 26.0.1.
+  - No ticket keys on the doc-impacting commits. No doc impact: CON-1810 (CODEOWNERS), the
+    pre-release artifact folder fix, README and `.gitignore`.
 
 ## Coverage
 

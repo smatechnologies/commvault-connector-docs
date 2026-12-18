@@ -16,6 +16,18 @@ The connector reports its own version, and the versions below are the versions i
 
 :::
 
+## 26
+
+### 26.0.1
+
+2026 November
+
+#### What's new
+
+:eight_spoked_asterisk: **Version numbering follows OpCon releases.** The connector reports its version as 26.0.1 in the connector log.
+
+:eight_spoked_asterisk: **Windows package name.** The Windows package for this release is named `CommVaultConnector-win.zip`.
+
 ## 2
 
 ### 2.0.1

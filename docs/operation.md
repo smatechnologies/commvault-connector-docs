@@ -72,12 +72,13 @@ These codes report the outcome of the backup itself.
 
 ### Configuration errors
 
-These codes are reported before the connector contacts CommVault. Both mean `Connector.config` is incomplete, and neither indicates a problem with the network or with CommVault.
+This code is reported before the connector contacts CommVault. It means `Connector.config` is incomplete, and does not indicate a problem with the network or with CommVault.
 
 | Code | Description |
 |------|-------------|
-| 99 | The CommVault user or password setting is missing from `Connector.config`. |
 | 401 | The CommVault user or password setting is present but empty. |
+
+If the `USER_PASSWORD` setting is missing from `Connector.config`, the connector stops before contacting CommVault and reports code `3` (FAILED).
 
 :::caution
 
@@ -99,7 +100,7 @@ Rolled log files are retained indefinitely unless you configure pruning. Include
 
 ```
 2026-09-16 16:07:08,923 [main] INFO  Logger - [CommVaultConnector] : ----------------------------------------------------------------------------
-2026-09-16 16:07:08,923 [main] INFO  Logger - [CommVaultConnector] : CommVault Connector     : 2.0.1
+2026-09-16 16:07:08,923 [main] INFO  Logger - [CommVaultConnector] : CommVault Connector     : 26.0.1
 2026-09-16 16:07:08,924 [main] INFO  Logger - [CommVaultConnector] : Server Address          : <commvault server>
 2026-09-16 16:07:08,924 [main] INFO  Logger - [CommVaultConnector] : -xt  (XML Template)     : script_incr.xml
 2026-09-16 16:07:08,924 [main] INFO  Logger - [CommVaultConnector] : -bsn (Backupset Name)   : defaultBackupSet
