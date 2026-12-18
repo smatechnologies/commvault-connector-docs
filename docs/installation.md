@@ -23,7 +23,7 @@ The CommVault Connector installation sets up the connector software on a Windows
 
 To install the CommVault Connector, complete the following steps:
 
-1. Download the `CommVault_Windows.zip` file from the desired [release](https://github.com/SMATechnologies/commvault-java/releases).
+1. Download the connector package from the desired [release](https://github.com/SMATechnologies/commvault-java/releases). Starting with version 26.0.1, the package is named `CommVaultConnector-win.zip`. Earlier releases use `CommVault_Windows.zip`.
 2. Extract the zip file to the directory where you want to install the connector.
 
 The extracted directory contains the following:
@@ -100,10 +100,10 @@ USER_PASSWORD=(encrypted value)
 | SESSION_RETRY_VALUE | Text | The maximum number of retries if a connection failure is detected during a running connection. Default: 5. |
 | POLL_INTERVAL | Text | The time in seconds between checks to determine the status of the CommVault job. Default: 5. |
 | INITIAL_POLL_DELAY | Text | The time in seconds to wait before the first status check after submitting a job. Default: 10. |
-| DEBUG | Text | When set to `ON`, enables verbose debug logging. Required — the connector does not start if this setting is absent, so set it to `OFF` rather than removing it. |
+| DEBUG | Text | When set to `ON` (not case-sensitive), enables verbose debug logging. Any other value turns debug logging off. Optional. Default: debug logging off. |
 | SERVER_ADDRESS | Text | The address of the CommVault system the connector must communicate with. |
 | SERVER_NAME | Text | The name of the CommVault server. Used for the HOST attribute in the web services header. |
-| USE_TLS | Text | Indicates whether the connection to the CommVault server uses TLS. Valid values: `True`, `False`. Required — the connector does not start if this setting is absent. |
+| USE_TLS | Text | Indicates whether the connection to the CommVault server uses TLS. Valid values: `True`, `False` (not case-sensitive). Any value other than `True` connects without TLS. Optional. Default: `False`. |
 | USER_DOMAIN | Text | The domain name for the CommVault user, if required. |
 | USER | Text | A CommVault user with privileges to start backup jobs. Encode this value using `Encrypt.exe`. Required. |
 | USER_PASSWORD | Text | The password for the CommVault user. Encode this value using `Encrypt.exe`. Required. |
